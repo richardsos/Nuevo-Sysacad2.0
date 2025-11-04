@@ -1,9 +1,11 @@
 from flask import jsonify, Blueprint, request
 from app.services import AlumnoService
 from app.mapping.alumno_mapping import AlumnoMapping
+from dto import AlumnoDTO
 
 alumno_bp = Blueprint('alumno', __name__)
 alumno_mapping = AlumnoMapping()
+alumno_dto = AlumnoDTO()
 
 @alumno_bp.route('/alumno', methods=['GET'])
 def buscar_todos():
@@ -33,8 +35,9 @@ def buscar_alumno_doc(nro_documento):
 
 @alumno_bp.route('/alumno', methods=['POST'])
 def crear_alumno():
-    data = request.get_json()
-    alumno = alumno_mapping.load(data)
+    #data = request.get_json()
+    data = alumno_dto.obtener_datos_alumno()
+    #alumno = alumno_mapping.load(data)
     AlumnoService.crear_alumno(alumno)
     return alumno_mapping.dump(alumno), 201
 
@@ -53,5 +56,11 @@ def eliminar_alumno(id):
     if alumno:
         return jsonify({"message": "Alumno eliminado"}), 200
     return jsonify({"message": "Alumno no encontrado"}), 404   
+
+@alumno_bp.route('/alumno/filtrar_por_sexo<<string:sexo>>', methods=['GET'])
+def filtrar_por_sexo(sexo):
+    alumnos = AlumnoService.filtrar_por_sexo(sexo)
+    return alumno_mapping.dump(alumnos, many=True), 200
+
 
 

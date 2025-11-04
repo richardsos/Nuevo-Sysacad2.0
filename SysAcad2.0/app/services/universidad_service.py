@@ -55,3 +55,4 @@ class UniversidadService:
         :return: True si se borró correctamente, False si no se encontró.
         """
         return UniversidadRepository.borrar_universidad(id)
+    

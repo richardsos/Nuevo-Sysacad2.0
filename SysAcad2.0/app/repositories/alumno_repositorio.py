@@ -44,3 +44,11 @@ class AlumnoRepository:
             db.session.delete(alumno)
             db.session.commit()
         return True
+    
+    @staticmethod
+    def filtrar_por_sexo(sexo):
+        """Filtra alumnos por sexo"""
+        alumnos = Alumno.query.filter_by(sexo=sexo).all()
+        return alumnos
+    
+    

@@ -34,3 +34,7 @@ class AlumnoService:
     @staticmethod
     def borrar_alumno_id(alumno_id):
         return AlumnoRepository.borrar_alumno_id(alumno_id)
+    
+    @staticmethod
+    def filtrar_por_sexo(sexo):
+        return AlumnoRepository.filtrar_por_sexo(sexo)

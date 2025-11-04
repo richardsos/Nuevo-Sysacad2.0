@@ -39,7 +39,7 @@ class PlanService:
         plan_existente = PlanRepository.buscar_por_id(id)
         if not plan_existente:
             return None
-
+        #plan_existente = plan
         plan_existente.nombre = plan.nombre
         plan_existente.fecha_inicio = plan.fecha_inicio
         plan_existente.fecha_fin = plan.fecha_fin
